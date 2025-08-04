@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: easylease-db
+    environment:
+      POSTGRES_USER: easylease_user
+      POSTGRES_PASSWORD: easylease_pass
+      POSTGRES_DB: easylease_db
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d
+    ports:
+      - "15432:5432"
+    restart: unless-stopped
